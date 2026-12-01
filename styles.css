@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light dark;
+  --surface: #f9f9fc;
+  --ink: #1c2030;
+  --muted: #4c5265;
+  --line: #d7d9e3;
+  --link: #4136a3;
+  --focus: #4936c4;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #171923;
+    --ink: #f1eff8;
+    --muted: #bac0d1;
+    --line: #404355;
+    --link: #beb5ff;
+    --focus: #c1b6ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: .2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -10rem;
+  padding: .5rem .75rem;
+  background: var(--surface);
+}
+
+.skip:focus { top: 1rem; }
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header nav {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: .85rem clamp(1.15rem, 5vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .45rem 1rem;
+}
+
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 720;
+  letter-spacing: -.025em;
+  font-size: 1.2rem;
+}
+
+main {
+  max-width: 47rem;
+  padding: clamp(2rem, 6vw, 4.2rem) clamp(1.15rem, 5vw, 2rem) 4rem;
+  margin-inline: auto;
+}
+
+h1, h2 {
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 .75rem;
+  font-size: clamp(2rem, 6vw, 3.05rem);
+  letter-spacing: -.035em;
+}
+
+h2 {
+  margin: 2rem 0 .55rem;
+  font-size: clamp(1.2rem, 3.6vw, 1.38rem);
+  letter-spacing: -.012em;
+}
+
+p { margin: 0 0 .9rem; }
+
+ul { padding-inline-start: 1.3rem; }
+
+li + li { margin-top: .35rem; }
+
+.subtitle {
+  margin-bottom: 1.3rem;
+  color: var(--muted);
+}
+
+.home-product {
+  margin: 2rem 0 1.7rem;
+  border-block: 1px solid var(--line);
+  padding-block: 1.3rem;
+}
+
+.home-product h2 { margin-top: 0; }
+
+.home-product ul {
+  margin-block: .9rem 0;
+}
